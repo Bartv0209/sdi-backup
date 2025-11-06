@@ -1,0 +1,12 @@
+entryPoints:
+  web:
+    address: ":80"
+
+providers:
+  docker:
+    swarmMode: true
+    watch: true
+    network: traefik_net
+    exposedByDefault: false
+
+docker service update --force traefik

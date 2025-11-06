@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  web:
+    image: nginx:alpine
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+        max_attempts: 3
+      placement:
+        max_replicas_per_node: 1
+    ports:
+      - "8090:80"
+    networks:
+      - webnet
+
+  visualizer:
+    image: dockersamples/visualizer:latest
+    ports:
+      - "9090:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
+    networks:
+      - webnet
+
+  app:
+    image: sdi-cloud-demo:1.0
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        max_replicas_per_node: 1
+    ports:
+      - "8080:8080"
+    networks:
+      - webnet
+    environment:
+      - NODE_ENV=production
+
+networks:
+  webnet:
+    driver: overlay

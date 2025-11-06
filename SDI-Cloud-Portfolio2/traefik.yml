@@ -1,0 +1,57 @@
+# Traefik v2.10 Configuration
+# Portfolio 2 - Opdracht 3: Reverse Proxy & Load Balancing
+
+# Global configuration
+global:
+  checkNewVersion: true
+  sendAnonymousUsage: false
+
+# API and dashboard
+api:
+  dashboard: true
+  insecure: true  # Dashboard accessible without auth (for demo only)
+
+# Entry points
+entryPoints:
+  web:
+    address: ":80"
+  
+  websecure:
+    address: ":443"
+  
+  traefik:
+    address: ":8080"  # Dashboard port
+
+# Providers
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    swarmMode: true
+    watch: true
+    network: traefik_public
+    exposedByDefault: false
+  
+  file:
+    filename: /etc/traefik/dynamic.yml
+    watch: true
+
+# Logging
+log:
+  level: INFO
+  format: common
+
+# Access logging
+accessLog:
+  format: common
+  bufferingSize: 100
+
+# Metrics
+metrics:
+  prometheus:
+    addEntryPointsLabels: true
+    addServicesLabels: true
+    buckets:
+      - 0.1
+      - 0.3
+      - 1.2
+      - 5.0

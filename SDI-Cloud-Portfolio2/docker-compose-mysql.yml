@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  mysql-subnet1:
+    image: mysql:8.0
+    container_name: mysql-subnet1
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_1
+      MYSQL_DATABASE: subnet1_db
+      MYSQL_USER: user1
+      MYSQL_PASSWORD: password1
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql1_data:/var/lib/mysql
+    networks:
+      subnet1:
+        ipv4_address: 172.20.0.10
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password_1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: --default-authentication-plugin=mysql_native_password
+
+  mysql-subnet2:
+    image: mysql:8.0
+    container_name: mysql-subnet2
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_2
+      MYSQL_DATABASE: subnet2_db
+      MYSQL_USER: user2
+      MYSQL_PASSWORD: password2
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql2_data:/var/lib/mysql
+    networks:
+      subnet2:
+        ipv4_address: 172.21.0.10
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password_2"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: --default-authentication-plugin=mysql_native_password
+
+  test-client:
+    image: alpine:latest
+    container_name: test-client
+    command: sleep infinity
+    networks:
+      - subnet1
+      - subnet2
+      - proxmox_net
+    depends_on:
+      mysql-subnet1:
+        condition: service_healthy
+      mysql-subnet2:
+        condition: service_healthy
+
+volumes:
+  mysql1_data:
+    driver: local
+  mysql2_data:
+    driver: local
+
+networks:
+  subnet1:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+          gateway: 172.20.0.1
+    driver_opts:
+      com.docker.network.bridge.name: br-subnet1
+
+  subnet2:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24
+          gateway: 172.21.0.1
+    driver_opts:
+      com.docker.network.bridge.name: br-subnet2
+
+  proxmox_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24
+          gateway: 172.22.0.1
+    driver_opts:
+      com.docker.network.bridge.name: br-proxmox

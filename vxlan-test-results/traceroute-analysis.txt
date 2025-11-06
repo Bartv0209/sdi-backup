@@ -1,0 +1,7 @@
+=== Traceroute - Overlay Network ===
+traceroute to 172.16.1.2 (172.16.1.2), 30 hops max, 60 byte packets
+ 1  172.16.1.2 (172.16.1.2)  16.848 ms  16.663 ms  16.612 ms
+
+=== Traceroute - Underlay Network (Tailscale) ===
+traceroute to 100.118.213.57 (100.118.213.57), 30 hops max, 60 byte packets
+ 1  ubuntu-4gb-nbg1-3.tail572e60.ts.net (100.118.213.57)  14.397 ms  13.969 ms  13.925 ms

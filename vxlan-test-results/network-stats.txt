@@ -1,0 +1,46 @@
+=== VxLAN Interface Statistics ===
+23: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1230 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 32:fe:1a:d0:93:77 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+    2017103453 1934513      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+    2733759464  695103      0       0       0       0 
+
+=== VxLAN Interface Details ===
+23: vxlan100: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1230 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 32:fe:1a:d0:93:77 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65535 
+    vxlan id 100 remote 100.118.213.57 local 100.94.31.38 dev tailscale0 srcport 0 0 dstport 4789 ttl auto ageing 300 udpcsum noudp6zerocsumtx noudp6zerocsumrx numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+
+=== ARP/Neighbor Table ===
+10.24.27.150 dev vmbr0 lladdr bc:24:11:0a:1a:b2 STALE 
+192.168.100.3 dev vmbr2 FAILED 
+10.24.27.1 dev vmbr0 lladdr 70:c9:c6:b9:e0:4c REACHABLE 
+10.10.10.4 dev vmbr1 FAILED 
+10.24.27.151 dev vmbr0 FAILED 
+172.16.1.2 dev vxlan100 lladdr 06:17:fe:51:26:19 DELAY 
+10.24.27.152 dev vmbr0 FAILED 
+10.24.27.4 dev vmbr0 lladdr bc:24:11:e9:c2:86 REACHABLE 
+10.10.10.3 dev vmbr1 FAILED 
+192.168.100.2 dev vmbr2 FAILED 
+10.24.27.3 dev vmbr0 lladdr bc:24:11:a6:47:e5 REACHABLE 
+fe80::be24:11ff:fe0a:1ab2 dev vmbr0 lladdr bc:24:11:0a:1a:b2 STALE 
+fe80::be24:11ff:fedd:403e dev vmbr0 lladdr bc:24:11:dd:40:3e STALE 
+fe80::be24:11ff:fe12:22ee dev vmbr0 lladdr bc:24:11:12:22:ee STALE 
+fe80::be24:11ff:fe26:16de dev vmbr0 lladdr bc:24:11:26:16:de STALE 
+fe80::be24:11ff:feeb:1cc4 dev vmbr0 lladdr bc:24:11:eb:1c:c4 STALE 
+
+=== Routing Table ===
+default via 10.24.27.1 dev vmbr0 proto kernel onlink 
+10.10.10.0/24 dev vmbr1 proto kernel scope link src 10.10.10.2 
+10.24.27.0/24 dev vmbr0 proto kernel scope link src 10.24.27.2 
+172.16.1.0/24 dev vxlan100 proto kernel scope link src 172.16.1.1 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev docker_gwbridge proto kernel scope link src 172.18.0.1 linkdown 
+192.168.100.0/24 dev vmbr2 proto kernel scope link src 192.168.100.1 
+
+=== Tailscale Status ===
+100.94.31.38    bart                  b_vink@  linux  -                                                               
+100.84.251.66   bart2                 b_vink@  linux  -                                                               
+100.87.220.102  bart3                 b_vink@  linux  -                                                               
+100.95.217.117  macbook-air-van-bart  b_vink@  macOS  active; direct 77.167.244.87:41641, tx 260356 rx 163292         
+100.118.213.57  ubuntu-4gb-nbg1-3     b_vink@  linux  active; direct 91.99.232.37:41641, tx 1461903152 rx 1091733696  

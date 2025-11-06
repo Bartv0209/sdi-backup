@@ -1,0 +1,28 @@
+=== MTU Verification Tests ===
+Note: Tailscale MTU is 1280, so VxLAN MTU is 1230 (1280-50)
+
+Testing with 1202 bytes (1230 MTU - 28 ICMP/IP headers):
+PING 172.16.1.2 (172.16.1.2) 1202(1230) bytes of data.
+1210 bytes from 172.16.1.2: icmp_seq=1 ttl=64 time=14.8 ms
+1210 bytes from 172.16.1.2: icmp_seq=2 ttl=64 time=14.5 ms
+1210 bytes from 172.16.1.2: icmp_seq=3 ttl=64 time=14.5 ms
+1210 bytes from 172.16.1.2: icmp_seq=4 ttl=64 time=15.3 ms
+1210 bytes from 172.16.1.2: icmp_seq=5 ttl=64 time=14.7 ms
+
+--- 172.16.1.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 14.493/14.765/15.284/0.283 ms
+[0;32m✓ 1202 bytes: SUCCESS[0m
+
+Testing with 1252 bytes (should fail/fragment):
+PING 172.16.1.2 (172.16.1.2) 1252(1280) bytes of data.
+ping: local error: message too long, mtu=1230
+ping: local error: message too long, mtu=1230
+ping: local error: message too long, mtu=1230
+ping: local error: message too long, mtu=1230
+ping: local error: message too long, mtu=1230
+
+--- 172.16.1.2 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4115ms
+
+[1;33m⚠ 1252 bytes: Unexpected success[0m

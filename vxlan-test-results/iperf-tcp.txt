@@ -1,0 +1,18 @@
+=== iperf3 TCP Bandwidth Test ===
+Testing: bart -> Hetzner (172.16.1.2)
+
+Connecting to host 172.16.1.2, port 5201
+[  5] local 172.16.1.1 port 45854 connected to 172.16.1.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-5.00   sec   139 MBytes   233 Mbits/sec  392    591 KBytes       
+[  5]   5.00-10.00  sec   159 MBytes   266 Mbits/sec    0    725 KBytes       
+[  5]  10.00-15.00  sec   185 MBytes   310 Mbits/sec    0    870 KBytes       
+[  5]  15.00-20.00  sec   199 MBytes   333 Mbits/sec  164    866 KBytes       
+[  5]  20.00-25.00  sec   175 MBytes   294 Mbits/sec  202    813 KBytes       
+[  5]  25.00-30.00  sec   194 MBytes   325 Mbits/sec  106    720 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-30.00  sec  1.03 GBytes   294 Mbits/sec  864             sender
+[  5]   0.00-30.02  sec  1.02 GBytes   293 Mbits/sec                  receiver
+
+iperf Done.
